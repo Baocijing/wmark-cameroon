@@ -1,69 +1,290 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+
+const products = [
+  {
+    name: "WMARK 1209",
+    category: "Hair Clippers",
+    images: ["1209.jpg", "1209A.jpg", "1209B.jpg"],
+  },
+  {
+    name: "WMARK 1638",
+    category: "Hair Clippers",
+    images: ["1638.jpg", "1638A.jpg", "1638B.jpg", "1638C.jpg"],
+  },
+  {
+    name: "WMARK 2037",
+    category: "Hair Clippers",
+    images: ["2037.jpg"],
+  },
+  {
+    name: "WMARK 8080",
+    category: "Hair Clippers",
+    images: ["8080.jpg", "8080A.jpg", "8080B.jpg", "8080C.jpg"],
+  },
+  {
+    name: "WMARK 8635",
+    category: "Trimmers",
+    images: ["8635.jpg", "8635A.jpg", "8635B.jpg"],
+  },
+  {
+    name: "WMARK 8637",
+    category: "Trimmers",
+    images: ["8637.jpg", "8637A.jpg", "8637B.jpg", "8637C.jpg", "8637D.jpg"],
+  },
+  {
+    name: "WMARK AB001",
+    category: "Accessories",
+    images: ["AB001.jpg"],
+  },
+  {
+    name: "WMARK ABO",
+    category: "Accessories",
+    images: ["ABO.jpg"],
+  },
+  {
+    name: "WMARK NG103",
+    category: "Accessories",
+    images: ["NG103B.jpg", "NG103C.jpg", "NG130D.jpg"],
+  },
+  {
+    name: "WMARK NG125",
+    category: "Accessories",
+    images: ["NG125.jpg", "NG125A.jpg"],
+  },
+  {
+    name: "WMARK NG139",
+    category: "Accessories",
+    images: ["NG139.jpg", "NG139A.jpg"],
+  },
+  {
+    name: "WMARK NG339",
+    category: "Accessories",
+    images: ["NG339.jpg", "NG339A.jpg"],
+  },
+  {
+    name: "WMARK NG992",
+    category: "Accessories",
+    images: ["NG992.jpg", "NG992A.jpg"],
+  },
+  {
+    name: "WMARK SP00",
+    category: "Accessories",
+    images: ["SP00.jpg"],
+  },
+  {
+    name: "WMARK SP001",
+    category: "Accessories",
+    images: ["SP001.jpg"],
+  },
+];
 
 export default function Home() {
+  const [category, setCategory] = useState("All");
+  const [selectedImages, setSelectedImages] = useState({});
+
+  const whatsapp = "237696111696";
+
+  const categories = [
+    "All",
+    "Hair Clippers",
+    "Trimmers",
+    "Shavers",
+    "Airbrush",
+    "Accessories",
+  ];
+
+  const filteredProducts =
+    category === "All"
+      ? products
+      : products.filter((p) => p.category === category);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen bg-black text-white">
+      <header className="flex items-center justify-between border-b border-white/10 px-6 py-5 md:px-12">
+        <a href="#" className="text-3xl font-black tracking-widest">
+          WMARK<span className="text-yellow-400">.</span>
+          <span className="block text-xs tracking-[0.4em] text-gray-400">
+            CAMEROON
+          </span>
+        </a>
+
+        <a
+          href={`https://wa.me/${whatsapp}`}
+          className="rounded-full bg-yellow-400 px-5 py-3 font-bold text-black"
+        >
+          Contact Us
+        </a>
+      </header>
+
+      <section className="px-6 py-28 text-center md:py-36">
+        <p className="mb-6 font-bold uppercase tracking-[0.35em] text-yellow-400">
+          Professional Barber Equipment
+        </p>
+
+        <h1 className="mx-auto max-w-5xl text-5xl font-black leading-tight md:text-7xl">
+          UPGRADE YOUR
+          <span className="block text-yellow-400">
+            BARBER BUSINESS.
+          </span>
+        </h1>
+
+        <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-gray-400">
+          Discover professional WMARK clippers, trimmers, shavers,
+          airbrush machines and barber accessories.
+          Quality equipment for professionals who demand excellence.
+        </p>
+
+        <a
+          href="#products"
+          className="mt-10 inline-block rounded-full bg-yellow-400 px-9 py-4 font-bold text-black"
+        >
+          EXPLORE PRODUCTS →
+        </a>
+      </section>
+
+      <section className="bg-zinc-950 px-6 py-20 md:px-12">
+        <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-3">
+          {[
+            ["✂️", "Professional Clippers"],
+            ["⚡", "Precision Trimmers"],
+            ["🎨", "Airbrush Equipment"],
+          ].map(([icon, title]) => (
+            <div
+              key={title}
+              className="rounded-2xl border border-white/10 p-8 text-center"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              <div className="text-5xl">{icon}</div>
+              <h3 className="mt-5 font-bold">{title}</h3>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="products" className="px-6 py-24 md:px-12">
+        <div className="mx-auto max-w-6xl">
+          <p className="font-bold uppercase tracking-widest text-yellow-400">
+            Our Collection
           </p>
+
+          <h2 className="mt-3 text-4xl font-black">
+            Explore Our Products
+          </h2>
+
+          <p className="mt-4 text-gray-400">
+            Professional tools. Reliable performance. Better results.
+          </p>
+
+          <div className="mt-9 flex flex-wrap gap-3">
+            {categories.map((item) => (
+              <button
+                key={item}
+                onClick={() => setCategory(item)}
+                className={`rounded-full border px-5 py-3 text-sm ${
+                  category === item
+                    ? "border-yellow-400 bg-yellow-400 text-black"
+                    : "border-zinc-700 text-white"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product, index) => {
+              const selected =
+                selectedImages[index] || 0;
+
+              return (
+                <div
+                  key={product.name}
+                  className="rounded-2xl border border-white/10 bg-zinc-950 p-6"
+                >
+                  <div className="flex h-56 items-center justify-center rounded-xl bg-zinc-900">
+                    <img
+                      src={`/products/${product.images[selected]}`}
+                      alt={product.name}
+                      className="h-full w-full rounded-xl object-contain"
+                    />
+                  </div>
+
+                  {product.images.length > 1 && (
+                    <div className="mt-3 flex gap-2 overflow-x-auto">
+                      {product.images.map((image, imageIndex) => (
+                        <button
+                          key={image}
+                          onClick={() =>
+                            setSelectedImages((previous) => ({
+                              ...previous,
+                              [index]: imageIndex,
+                            }))
+                          }
+                          className={`h-14 w-14 shrink-0 rounded-lg border ${
+                            selected === imageIndex
+                              ? "border-yellow-400"
+                              : "border-zinc-700"
+                          }`}
+                        >
+                          <img
+                            src={`/products/${image}`}
+                            alt={`${product.name} view ${imageIndex + 1}`}
+                            className="h-full w-full object-contain"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <p className="mt-6 text-xs font-bold uppercase tracking-widest text-yellow-400">
+                    {product.category}
+                  </p>
+
+                  <h3 className="mt-2 text-xl font-bold">
+                    {product.name}
+                  </h3>
+
+                  <p className="mt-3 text-sm text-gray-400">
+                    Professional WMARK equipment for barbers and grooming professionals.
+                  </p>
+
+                  <a
+                    href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                      `Hello WMARK CAMEROON, I am interested in ${product.name}. Please send me more information.`
+                    )}`}
+                    className="mt-6 block rounded-full bg-yellow-400 px-5 py-3 text-center font-bold text-black"
+                  >
+                    Enquire on WhatsApp →
+                  </a>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-yellow-400 px-6 py-20 text-center text-black">
+        <h2 className="text-4xl font-black">
+          EQUIP YOUR BUSINESS.
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl">
+          Looking for professional clippers or barber equipment?
+          Contact WMARK CAMEROON today.
+        </p>
+
+        <a
+          href={`https://wa.me/${whatsapp}`}
+          className="mt-8 inline-block rounded-full bg-black px-9 py-4 font-bold text-white"
+        >
+          CHAT WITH US ON WHATSAPP
+        </a>
+      </section>
+
+      <footer className="px-6 py-10 text-center text-sm text-gray-500">
+        © 2026 WMARK CAMEROON. All rights reserved.
+        <p className="mt-2">Professional Barber Equipment Store</p>
+      </footer>
+    </main>
   );
 }
