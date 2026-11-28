@@ -82,7 +82,7 @@ const products = [
 
 export default function Home() {
   const [category, setCategory] = useState("All");
-  const [selectedImages, setSelectedImages] = useState({});
+  const [selectedImages, setSelectedImages] = useState<Record<number, number>>({});
 
   const whatsapp = "237696111696";
 
@@ -194,8 +194,7 @@ export default function Home() {
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product, index) => {
-              const selected =
-                selectedImages[index] || 0;
+              const selected = selectedImages[index] || 0;
 
               return (
                 <div
