@@ -6,77 +6,77 @@ const products = [
   {
     name: "WMARK 1209",
     category: "Hair Clippers",
-    images: ["1209.jpg", "1209A.jpg", "1209B.jpg"],
+    images: ["1209.JPG", "1209A.JPG", "1209B.JPG"],
   },
   {
     name: "WMARK 1638",
     category: "Hair Clippers",
-    images: ["1638.jpg", "1638A.jpg", "1638B.jpg", "1638C.jpg"],
+    images: ["1638.JPG", "1638A.JPG", "1638B.JPG", "1638C.JPG"],
   },
   {
     name: "WMARK 2037",
     category: "Hair Clippers",
-    images: ["2037.jpg"],
+    images: ["2037.JPG"],
   },
   {
     name: "WMARK 8080",
     category: "Hair Clippers",
-    images: ["8080.jpg", "8080A.jpg", "8080B.jpg", "8080C.jpg"],
+    images: ["8080.JPG", "8080A.JPG", "8080B.JPG", "8080C.JPG"],
   },
   {
     name: "WMARK 8635",
     category: "Trimmers",
-    images: ["8635.jpg", "8635A.jpg", "8635B.jpg"],
+    images: ["8635.JPG", "8635A.JPG", "8635B.JPG"],
   },
   {
     name: "WMARK 8637",
     category: "Trimmers",
-    images: ["8637.jpg", "8637A.jpg", "8637B.jpg", "8637C.jpg", "8637D.jpg"],
+    images: ["8637.JPG", "8637A.JPG", "8637B.JPG", "8637C.JPG", "8637D.JPG"],
   },
   {
     name: "WMARK AB001",
     category: "Accessories",
-    images: ["AB001.jpg"],
+    images: ["AB001.JPG"],
   },
   {
     name: "WMARK ABO",
     category: "Accessories",
-    images: ["ABO.jpg"],
+    images: ["ABO.JPG"],
   },
   {
     name: "WMARK NG103",
     category: "Accessories",
-    images: ["NG103B.jpg", "NG103C.jpg", "NG130D.jpg"],
+    images: ["NG103B.JPG", "NG103C.JPG", "NG130D.JPG"],
   },
   {
     name: "WMARK NG125",
     category: "Accessories",
-    images: ["NG125.jpg", "NG125A.jpg"],
+    images: ["NG125.JPG", "NG125A.JPG"],
   },
   {
     name: "WMARK NG139",
     category: "Accessories",
-    images: ["NG139.jpg", "NG139A.jpg"],
+    images: ["NG139.JPG", "NG139A.JPG"],
   },
   {
     name: "WMARK NG339",
     category: "Accessories",
-    images: ["NG339.jpg", "NG339A.jpg"],
+    images: ["NG339.JPG", "NG339A.JPG"],
   },
   {
     name: "WMARK NG992",
     category: "Accessories",
-    images: ["NG992.jpg", "NG992A.jpg"],
+    images: ["NG992.JPG", "NG992A.JPG"],
   },
   {
     name: "WMARK SP00",
     category: "Accessories",
-    images: ["SP00.jpg"],
+    images: ["SP00.JPG"],
   },
   {
     name: "WMARK SP001",
     category: "Accessories",
-    images: ["SP001.jpg"],
+    images: ["SP001.JPG"],
   },
 ];
 
